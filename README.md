@@ -11,6 +11,19 @@
 [![GitHub followers](https://img.shields.io/github/followers/hell-webcoder?label=Follow&style=for-the-badge&color=blue&labelColor=black)](https://github.com/hell-webcoder?tab=followers)
 [![GitHub stars](https://img.shields.io/github/stars/hell-webcoder?label=Stars&style=for-the-badge&color=yellow&labelColor=black)](https://github.com/hell-webcoder?tab=repositories)
 
+### 📋 **Quick Navigation**
+[💫 About Me](#-elite-data-scientist--transforming-industries-with-ai-) • 
+[🏆 Achievements](#-professional-achievement-portfolio) • 
+[🛠️ Tech Stack](#️-elite-technical-arsenal--mastery-levels) • 
+[🎯 Expertise](#-expertise-areas) • 
+[📊 Analytics](#-advanced-github-analytics--performance-metrics) • 
+[🚀 Projects](#-elite-project-portfolio--production-solutions) • 
+[🎓 Certifications](#-elite-certifications--academic-excellence) • 
+[🌟 Current Focus](#-current-focus--cutting-edge-innovation) • 
+[🌐 Connect](#-connect--collaborate---lets-build-the-future-together) • 
+[🗣️ Testimonials](#️-testimonials--professional-recommendations) • 
+[🎯 Fun Facts](#-fun-facts--personal-philosophy)
+
 </div>
 
 ## 💫 Elite Data Scientist | Transforming Industries with AI 💫
