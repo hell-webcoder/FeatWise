@@ -1,0 +1,16 @@
+order_id,customer_age,order_amount,order_date,product_category,customer_review,items_count,discount_percent
+E001,28,156.75,2023-01-15,Electronics,Great product! Fast delivery and excellent quality.,3,15.5
+E002,34,89.99,2023-01-16,Clothing,Good value for money. Fits perfectly.,1,10.0
+E003,22,234.50,2023-01-17,Home & Garden,Amazing quality! Highly recommend this item.,2,20.0
+E004,45,67.25,2023-01-18,Books,Interesting read but took too long to arrive.,1,5.0
+E005,31,445.00,2023-01-19,Electronics,Expensive but worth it. Professional quality.,4,25.0
+E006,29,123.80,2023-01-20,Sports,Perfect for my workouts. Durable material.,2,12.5
+E007,38,78.90,2023-01-21,Beauty,Love the packaging! Product works as expected.,1,8.0
+E008,26,189.99,2023-01-22,Clothing,Stylish design but sizing runs small.,3,18.0
+E009,52,298.75,2023-01-23,Home & Garden,Excellent build quality. Easy to assemble.,5,22.0
+E010,33,156.40,2023-01-24,Electronics,Good performance. Battery life could be better.,2,15.0
+E011,27,99.95,2023-02-01,Books,Educational and well-written. Quick delivery.,1,0.0
+E012,41,367.25,2023-02-02,Sports,Professional grade equipment. Very satisfied!,3,30.0
+E013,24,145.60,2023-02-03,Beauty,Natural ingredients. Gentle on sensitive skin.,2,10.5
+E014,36,234.99,2023-02-04,Clothing,Comfortable fabric. True to size this time.,1,20.5
+E015,48,89.75,2023-02-05,Home & Garden,Simple but effective. Good value proposition.,2,7.5
