@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 FeatGen - Automated Feature Generation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #e6f0ff;
+            transform: scale(1.02);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .feature-card.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .feature-checkbox {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        .feature-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .feature-description {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .feature-sample {
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #444;
+            border-left: 3px solid #667eea;
+        }
+
+        .data-preview {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #f0f4ff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .download-section {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .download-button {
+            background: #28a745;
+        }
+
+        .download-button:hover {
+            background: #218838;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .download-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 FeatGen</h1>
+            <p>Automated Feature Generation for Machine Learning</p>
+        </div>
+
+        <div class="content">
+            <!-- Upload Section -->
+            <div class="section">
+                <h2>📂 Upload Your Dataset</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drop your CSV file here or click to browse</h3>
+                    <p>Supports CSV files up to 10MB</p>
+                    <input type="file" id="fileInput" class="file-input" accept=".csv">
+                </div>
+                <div id="fileInfo" class="hidden">
+                    <div class="alert alert-success">
+                        <strong>File loaded:</strong> <span id="fileName"></span>
+                        <br><strong>Rows:</strong> <span id="rowCount"></span> | <strong>Columns:</strong> <span id="colCount"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dataset Overview -->
+            <div class="section hidden" id="overviewSection">
+                <h2>📊 Dataset Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalRows">0</div>
+                        <div class="stat-label">Total Rows</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCols">0</div>
+                        <div class="stat-label">Total Columns</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="numericCols">0</div>
+                        <div class="stat-label">Numeric Columns</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="textCols">0</div>
+                        <div class="stat-label">Text Columns</div>
+                    </div>
+                </div>
+                
+                <div class="data-preview">
+                    <h3>Data Preview (First 5 rows)</h3>
+                    <div id="dataPreview"></div>
+                </div>
+            </div>
+
+            <!-- Feature Suggestions -->
+            <div class="section hidden" id="featuresSection">
+                <h2>🎯 Suggested Features</h2>
+                <div class="alert alert-info">
+                    Select the features you want to generate. Each feature includes an explanation and sample value.
+                </div>
+                
+                <button class="button" id="analyzeButton" onclick="analyzeFeaturesDemo()">
+                    🔍 Analyze Dataset & Suggest Features
+                </button>
+
+                <div id="featuresList" class="hidden">
+                    <div class="feature-grid" id="featuresGrid"></div>
+                    
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="button" id="generateButton" onclick="generateFeatures()">
+                            ⚙️ Generate Selected Features
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="section hidden" id="resultsSection">
+                <h2>📋 Enhanced Dataset</h2>
+                <div class="alert alert-success">
+                    <strong>✅ Features generated successfully!</strong>
+                    Your dataset has been enhanced with new features.
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="originalColsCount">0</div>
+                        <div class="stat-label">Original Columns</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="newColsCount">0</div>
+                        <div class="stat-label">New Features</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalColsCount">0</div>
+                        <div class="stat-label">Total Columns</div>
+                    </div>
+                </div>
+
+                <div class="data-preview">
+                    <h3>Enhanced Dataset Preview</h3>
+                    <div id="enhancedPreview"></div>
+                </div>
+
+                <div class="download-section">
+                    <button class="button download-button" onclick="downloadCSV()">
+                        📄 Download Enhanced CSV
+                    </button>
+                    <button class="button download-button" onclick="downloadCode()">
+                        🐍 Download Python Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Code Preview -->
+            <div class="section hidden" id="codeSection">
+                <h2>💻 Generated Python Code</h2>
+                <div class="alert alert-info">
+                    Use this code to reproduce the same transformations on new data.
+                </div>
+                <div class="code-block" id="codePreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let originalData = [];
+        let enhancedData = [];
+        let selectedFeatures = [];
+        let suggestedFeatures = [];
+
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', handleDragOver);
+        uploadArea.addEventListener('drop', handleDrop);
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            if (e.target.files.length > 0) {
+                processFile(e.target.files[0]);
+            }
+        }
+
+        function processFile(file) {
+            if (!file.name.endsWith('.csv')) {
+                alert('Please select a CSV file.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const csv = e.target.result;
+                    originalData = parseCSV(csv);
+                    displayFileInfo(file.name, originalData);
+                    showDataOverview();
+                    document.getElementById('featuresSection').classList.remove('hidden');
+                } catch (error) {
+                    alert('Error reading CSV file: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function parseCSV(csv) {
+            const lines = csv.trim().split('\n');
+            const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+            const data = [];
+
+            for (let i = 1; i < lines.length; i++) {
+                const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''));
+                const row = {};
+                headers.forEach((header, index) => {
+                    row[header] = values[index] || '';
+                });
+                data.push(row);
+            }
+
+            return data;
+        }
+
+        function displayFileInfo(fileName, data) {
+            document.getElementById('fileName').textContent = fileName;
+            document.getElementById('rowCount').textContent = data.length;
+            document.getElementById('colCount').textContent = Object.keys(data[0] || {}).length;
+            document.getElementById('fileInfo').classList.remove('hidden');
+        }
+
+        function showDataOverview() {
+            const data = originalData;
+            const columns = Object.keys(data[0] || {});
+            
+            // Update stats
+            document.getElementById('totalRows').textContent = data.length;
+            document.getElementById('totalCols').textContent = columns.length;
+            
+            // Analyze column types
+            let numericCount = 0;
+            let textCount = 0;
+            
+            columns.forEach(col => {
+                const type = detectColumnType(data, col);
+                if (type === 'numeric') numericCount++;
+                else if (type === 'text') textCount++;
+            });
+            
+            document.getElementById('numericCols').textContent = numericCount;
+            document.getElementById('textCols').textContent = textCount;
+
+            // Show data preview
+            displayDataPreview(data.slice(0, 5), 'dataPreview');
+            document.getElementById('overviewSection').classList.remove('hidden');
+        }
+
+        function detectColumnType(data, column) {
+            const values = data.slice(0, 10).map(row => row[column]).filter(v => v && v.trim());
+            if (values.length === 0) return 'unknown';
+
+            // Check numeric
+            const numericCount = values.filter(v => !isNaN(parseFloat(v))).length;
+            if (numericCount / values.length > 0.8) return 'numeric';
+
+            // Check date
+            const dateCount = values.filter(v => isDateString(v)).length;
+            if (dateCount / values.length > 0.5) return 'date';
+
+            return 'text';
+        }
+
+        function isDateString(value) {
+            const patterns = [
+                /^\d{4}-\d{2}-\d{2}$/,
+                /^\d{2}\/\d{2}\/\d{4}$/,
+                /^\d{2}-\d{2}-\d{4}$/,
+                /^\d{4}\/\d{2}\/\d{2}$/
+            ];
+            return patterns.some(pattern => pattern.test(value.trim()));
+        }
+
+        function displayDataPreview(data, containerId) {
+            if (data.length === 0) return;
+
+            const columns = Object.keys(data[0]);
+            let html = '<table class="data-table"><thead><tr>';
+            
+            columns.forEach(col => {
+                html += `<th>${col}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            data.forEach(row => {
+                html += '<tr>';
+                columns.forEach(col => {
+                    html += `<td>${row[col] || ''}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            document.getElementById(containerId).innerHTML = html;
+        }
+
+        function analyzeFeaturesDemo() {
+            // Simulate feature analysis
+            document.getElementById('analyzeButton').disabled = true;
+            document.getElementById('analyzeButton').textContent = '🔍 Analyzing...';
+            
+            setTimeout(() => {
+                suggestedFeatures = generateFeatureSuggestions();
+                displayFeatureSuggestions();
+                document.getElementById('analyzeButton').style.display = 'none';
+                document.getElementById('featuresList').classList.remove('hidden');
+            }, 1500);
+        }
+
+        function generateFeatureSuggestions() {
+            const features = [];
+            const columns = Object.keys(originalData[0] || {});
+
+            columns.forEach(col => {
+                const type = detectColumnType(originalData, col);
+                const sampleValue = originalData[0][col];
+
+                if (type === 'numeric' && !isNaN(parseFloat(sampleValue))) {
+                    const val = parseFloat(sampleValue);
+                    features.push({
+                        name: `${col}_squared`,
+                        type: 'polynomial',
+                        originalColumn: col,
+                        explanation: `Squared version of ${col} to capture non-linear relationships`,
+                        sampleValue: (val ** 2).toFixed(3),
+                        category: 'Numeric'
+                    });
+                    
+                    features.push({
+                        name: `${col}_log`,
+                        type: 'mathematical',
+                        originalColumn: col,
+                        explanation: `Natural logarithm of ${col} to handle skewed distributions`,
+                        sampleValue: val > 0 ? Math.log(val).toFixed(3) : 'N/A',
+                        category: 'Numeric'
+                    });
+                }
+
+                if (type === 'date') {
+                    features.push({
+                        name: `${col}_year`,
+                        type: 'date_part',
+                        originalColumn: col,
+                        explanation: `Extract year from ${col} for temporal analysis`,
+                        sampleValue: '2020',
+                        category: 'Date'
+                    });
+                    
+                    features.push({
+                        name: `${col}_month`,
+                        type: 'date_part',
+                        originalColumn: col,
+                        explanation: `Extract month from ${col} to capture seasonal patterns`,
+                        sampleValue: '3',
+                        category: 'Date'
+                    });
+                }
+
+                if (type === 'text') {
+                    features.push({
+                        name: `${col}_length`,
+                        type: 'text_length',
+                        originalColumn: col,
+                        explanation: `Character count of ${col} text`,
+                        sampleValue: (sampleValue || '').length.toString(),
+                        category: 'Text'
+                    });
+                    
+                    features.push({
+                        name: `${col}_word_count`,
+                        type: 'text_words',
+                        originalColumn: col,
+                        explanation: `Word count in ${col} text`,
+                        sampleValue: (sampleValue || '').split(' ').length.toString(),
+                        category: 'Text'
+                    });
+                }
+            });
+
+            return features;
+        }
+
+        function displayFeatureSuggestions() {
+            const grid = document.getElementById('featuresGrid');
+            let html = '';
+
+            suggestedFeatures.forEach((feature, index) => {
+                html += `
+                    <div class="feature-card" id="feature-${index}">
+                        <div class="feature-header">
+                            <input type="checkbox" class="feature-checkbox" id="checkbox-${index}" 
+                                   onchange="toggleFeature(${index})">
+                            <div class="feature-name">${feature.name}</div>
+                        </div>
+                        <div class="feature-description">${feature.explanation}</div>
+                        <div class="feature-sample">Sample: ${feature.sampleValue}</div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function toggleFeature(index) {
+            const checkbox = document.getElementById(`checkbox-${index}`);
+            const card = document.getElementById(`feature-${index}`);
+            
+            if (checkbox.checked) {
+                card.classList.add('selected');
+                selectedFeatures.push(suggestedFeatures[index]);
+            } else {
+                card.classList.remove('selected');
+                selectedFeatures = selectedFeatures.filter(f => f.name !== suggestedFeatures[index].name);
+            }
+        }
+
+        function generateFeatures() {
+            if (selectedFeatures.length === 0) {
+                alert('Please select at least one feature to generate.');
+                return;
+            }
+
+            // Simulate feature generation
+            enhancedData = applyFeatures(originalData, selectedFeatures);
+            displayResults();
+            generateCode();
+        }
+
+        function applyFeatures(data, features) {
+            return data.map(row => {
+                const newRow = { ...row };
+                
+                features.forEach(feature => {
+                    const originalValue = row[feature.originalColumn];
+                    
+                    try {
+                        if (feature.type === 'polynomial') {
+                            const val = parseFloat(originalValue);
+                            newRow[feature.name] = (val ** 2).toFixed(3);
+                        } else if (feature.type === 'mathematical') {
+                            const val = parseFloat(originalValue);
+                            if (feature.name.includes('log') && val > 0) {
+                                newRow[feature.name] = Math.log(val).toFixed(3);
+                            } else if (feature.name.includes('sqrt') && val >= 0) {
+                                newRow[feature.name] = Math.sqrt(val).toFixed(3);
+                            }
+                        } else if (feature.type === 'date_part') {
+                            // Simplified date parsing
+                            const date = new Date(originalValue);
+                            if (!isNaN(date.getTime())) {
+                                if (feature.name.includes('year')) {
+                                    newRow[feature.name] = date.getFullYear().toString();
+                                } else if (feature.name.includes('month')) {
+                                    newRow[feature.name] = (date.getMonth() + 1).toString();
+                                }
+                            }
+                        } else if (feature.type === 'text_length') {
+                            newRow[feature.name] = (originalValue || '').length.toString();
+                        } else if (feature.type === 'text_words') {
+                            newRow[feature.name] = (originalValue || '').split(' ').length.toString();
+                        }
+                    } catch (error) {
+                        newRow[feature.name] = '';
+                    }
+                });
+                
+                return newRow;
+            });
+        }
+
+        function displayResults() {
+            const originalCols = Object.keys(originalData[0] || {}).length;
+            const newCols = selectedFeatures.length;
+            const totalCols = originalCols + newCols;
+
+            document.getElementById('originalColsCount').textContent = originalCols;
+            document.getElementById('newColsCount').textContent = newCols;
+            document.getElementById('totalColsCount').textContent = totalCols;
+
+            displayDataPreview(enhancedData.slice(0, 5), 'enhancedPreview');
+            document.getElementById('resultsSection').classList.remove('hidden');
+        }
+
+        function generateCode() {
+            let code = `import csv
+import math
+from datetime import datetime
+
+def apply_feature_transformations(input_file, output_file):
+    """Apply feature transformations to CSV data."""
+    
+    # Load data
+    data = []
+    with open(input_file, 'r', newline='', encoding='utf-8') as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            data.append(row)
+    
+    # Apply transformations
+    enhanced_data = []
+    for row in data:
+        new_row = row.copy()
+        
+`;
+
+            selectedFeatures.forEach(feature => {
+                code += `        # ${feature.explanation}\n`;
+                code += `        try:\n`;
+                
+                if (feature.type === 'polynomial') {
+                    code += `            value = float(row.get('${feature.originalColumn}', 0))\n`;
+                    code += `            new_row['${feature.name}'] = str(value ** 2)\n`;
+                } else if (feature.type === 'mathematical') {
+                    if (feature.name.includes('log')) {
+                        code += `            value = float(row.get('${feature.originalColumn}', 1))\n`;
+                        code += `            if value > 0:\n`;
+                        code += `                new_row['${feature.name}'] = str(math.log(value))\n`;
+                    }
+                } else if (feature.type === 'text_length') {
+                    code += `            text = row.get('${feature.originalColumn}', '')\n`;
+                    code += `            new_row['${feature.name}'] = str(len(text))\n`;
+                }
+                
+                code += `        except Exception:\n`;
+                code += `            new_row['${feature.name}'] = ''\n\n`;
+            });
+
+            code += `        enhanced_data.append(new_row)
+    
+    # Save enhanced data
+    if enhanced_data:
+        with open(output_file, 'w', newline='', encoding='utf-8') as file:
+            fieldnames = enhanced_data[0].keys()
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(enhanced_data)
+
+# Usage
+apply_feature_transformations('input.csv', 'enhanced_output.csv')`;
+
+            document.getElementById('codePreview').textContent = code;
+            document.getElementById('codeSection').classList.remove('hidden');
+        }
+
+        function downloadCSV() {
+            if (enhancedData.length === 0) return;
+
+            const columns = Object.keys(enhancedData[0]);
+            let csv = columns.join(',') + '\n';
+            
+            enhancedData.forEach(row => {
+                csv += columns.map(col => row[col] || '').join(',') + '\n';
+            });
+
+            downloadFile(csv, 'enhanced_dataset.csv', 'text/csv');
+        }
+
+        function downloadCode() {
+            const code = document.getElementById('codePreview').textContent;
+            downloadFile(code, 'feature_transformations.py', 'text/plain');
+        }
+
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Load demo data on page load
+        window.addEventListener('load', function() {
+            // You can uncomment this to auto-load demo data
+            // loadDemoData();
+        });
+
+        function loadDemoData() {
+            const demoCSV = `customer_id,age,income,signup_date,product_description,rating
+1,25,50000,2020-01-15,Premium product with advanced features,4.5
+2,34,75000,2020-03-22,Standard product for daily use,3.8
+3,28,60000,2020-07-08,Budget-friendly option,4.2
+4,45,90000,2021-01-12,Enterprise solution with 24/7 support,4.9
+5,31,55000,2021-05-30,Compact design for small spaces,4.1`;
+
+            originalData = parseCSV(demoCSV);
+            displayFileInfo('demo_dataset.csv', originalData);
+            showDataOverview();
+            document.getElementById('featuresSection').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
