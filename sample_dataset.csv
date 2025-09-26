@@ -1,0 +1,6 @@
+customer_id,age,income,signup_date,product_description,rating
+1,25,50000,2020-01-15,Premium product with advanced features,4.5
+2,34,75000,2020-03-22,Standard product for daily use,3.8
+3,28,60000,2020-07-08,Budget-friendly option,4.2
+4,45,90000,2021-01-12,Enterprise solution with 24/7 support,4.9
+5,31,55000,2021-05-30,Compact design for small spaces,4.1
